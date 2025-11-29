@@ -1,0 +1,56 @@
+<div class="w-full">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <p-card header="Gestión de Asignaturas" styleClass="shadow-md">
+    <ng-template pTemplate="header">
+      <div class="flex justify-between items-center p-4 pb-0">
+        <h2 class="text-xl font-bold m-0">Lista de Asignaturas</h2>
+        @if (canEdit) {
+        <p-button label="Nueva Asignatura" icon="pi pi-plus" (onClick)="crear()"></p-button>
+        }
+      </div>
+    </ng-template>
+
+    <p-table [value]="asignaturas()" [loading]="loading()" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Créditos</th>
+          <th>Máx. Clases</th>
+          <th>Descripción</th>
+          @if (canEdit) { <th class="text-center">Acciones</th> }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-asignatura>
+        <tr>
+          <td class="font-bold">{{ asignatura.codigo }}</td>
+          <td>{{ asignatura.nombre }}</td>
+          <td>{{ asignatura.creditos }}</td>
+          <!-- El backend devuelve max_clases_semana, el servicio puede normalizarlo -->
+          <td>{{ asignatura.maxClasesSemana || asignatura.max_clases_semana }}</td>
+          <td>{{ asignatura.descripcion || '-' }}</td>
+
+          @if (canEdit) {
+          <td class="text-center">
+            <div class="flex justify-left gap-2">
+              <!-- Botón Editar -->
+              <p-button icon="pi pi-pencil" styleClass="p-button-rounded p-button-warning p-button-text"
+                (onClick)="editar(asignatura.id)" pTooltip="Editar"></p-button>
+              <!-- Botón Eliminar -->
+              <p-button icon="pi pi-trash" styleClass="p-button-rounded p-button-danger p-button-text"
+                (onClick)="eliminar(asignatura)" pTooltip="Eliminar"></p-button>
+            </div>
+          </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="canEdit ? 6 : 5" class="text-center p-4">No hay asignaturas.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

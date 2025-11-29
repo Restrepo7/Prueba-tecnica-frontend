@@ -1,0 +1,54 @@
+<div class="flex justify-center">
+  <p-toast></p-toast>
+
+  <div class="w-full max-w-2xl">
+    <p-card [header]="isEditMode() ? 'Editar Usuario' : 'Nuevo Usuario'" styleClass="shadow-md">
+
+      <div class="flex flex-col gap-4">
+
+        <!-- Nombre -->
+        <div class="flex flex-col gap-2">
+          <label for="nombre" class="font-bold">Nombre Completo</label>
+          <input pInputText id="nombre" [(ngModel)]="usuario.nombre" placeholder="Ej. Juan Pérez" />
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col gap-2">
+          <label for="email" class="font-bold">Correo Electrónico</label>
+          <input pInputText id="email" [(ngModel)]="usuario.email" placeholder="Ej. juan@email.com" type="email" />
+        </div>
+
+        <!-- Rol -->
+        <div class="flex flex-col gap-2">
+          <label for="rol" class="font-bold">Rol</label>
+          <select id="rol" [(ngModel)]="usuario.rol"
+            class="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none shadow-sm cursor-pointer">
+            <option value="admin">Administrador</option>
+            <option value="profesor">Profesor</option>
+            <option value="estudiante">Estudiante</option>
+          </select>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="flex flex-col gap-2">
+          <label for="password" class="font-bold">
+            Contraseña
+            @if (isEditMode()) {
+            <span class="text-sm font-normal text-gray-500">(Dejar en blanco para mantener la actual)</span>
+            }
+          </label>
+          <p-password id="password" [(ngModel)]="usuario.password" [feedback]="true" [toggleMask]="true"
+            styleClass="w-full" inputStyleClass="w-full" placeholder="********"></p-password>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex justify-end gap-2 mt-4">
+          <p-button label="Cancelar" icon="pi pi-times" severity="secondary" (onClick)="cancelar()"></p-button>
+          <p-button [label]="isEditMode() ? 'Actualizar' : 'Crear'" icon="pi pi-check" [loading]="loading()"
+            (onClick)="guardar()"></p-button>
+        </div>
+
+      </div>
+    </p-card>
+  </div>
+</div>

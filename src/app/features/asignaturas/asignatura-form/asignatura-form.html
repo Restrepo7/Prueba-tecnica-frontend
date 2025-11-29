@@ -1,0 +1,70 @@
+<div class="flex justify-center">
+    <p-toast></p-toast>
+
+    <div class="w-full max-w-2xl">
+        <p-card [header]="isEditMode() ? 'Editar Asignatura' : 'Nueva Asignatura'" styleClass="shadow-md">
+
+            <div class="flex flex-col gap-4">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Código -->
+                    <div class="flex flex-col gap-2">
+                        <label for="codigo" class="font-bold">Código</label>
+                        <input pInputText id="codigo" [(ngModel)]="asignatura.codigo" placeholder="Ej. MAT101" />
+                    </div>
+
+                    <!-- Nombre -->
+                    <div class="flex flex-col gap-2">
+                        <label for="nombre" class="font-bold">Nombre</label>
+                        <input pInputText id="nombre" [(ngModel)]="asignatura.nombre" placeholder="Ej. Matemáticas" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Créditos -->
+                    <div class="flex flex-col gap-2">
+                        <label for="creditos" class="font-bold">Créditos</label>
+                        <input
+                            type="number"
+                            id="creditos"
+                            [(ngModel)]="asignatura.creditos"
+                            class="p-2 border border-gray-300 rounded-md"
+                            min="1" max="10"
+                        />
+                    </div>
+
+                    <!-- Max Clases -->
+                    <div class="flex flex-col gap-2">
+                        <label for="maxClases" class="font-bold">Máx. Clases/Semana</label>
+                        <input
+                            type="number"
+                            id="maxClases"
+                            [(ngModel)]="asignatura.maxClasesSemana"
+                            class="p-2 border border-gray-300 rounded-md"
+                            min="1" max="6"
+                        />
+                    </div>
+                </div>
+
+                <!-- Descripción -->
+                <div class="flex flex-col gap-2">
+                    <label for="descripcion" class="font-bold">Descripción</label>
+                    <textarea
+                        id="descripcion"
+                        [(ngModel)]="asignatura.descripcion"
+                        rows="3"
+                        class="p-2 border border-gray-300 rounded-md w-full"
+                        placeholder="Descripción opcional..."
+                    ></textarea>
+                </div>
+
+                <!-- Botones -->
+                <div class="flex justify-end gap-2 mt-4">
+                    <p-button label="Cancelar" icon="pi pi-times" severity="secondary" (onClick)="cancelar()"></p-button>
+                    <p-button [label]="isEditMode() ? 'Actualizar' : 'Crear'" icon="pi pi-check" [loading]="loading()" (onClick)="guardar()"></p-button>
+                </div>
+
+            </div>
+        </p-card>
+    </div>
+</div>

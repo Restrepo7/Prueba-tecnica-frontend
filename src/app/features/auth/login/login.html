@@ -1,0 +1,52 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+    <div class="w-full max-w-md p-4">
+        <p-card header="Iniciar Sesión" styleClass="shadow-lg">
+            <div class="flex flex-col gap-4">
+
+                @if (errorMessage()) {
+                    <p-message severity="error" [text]="errorMessage()" styleClass="w-full"></p-message>
+                }
+
+                <div class="flex flex-col gap-2">
+                    <label for="email" class="font-semibold text-gray-700">Correo Electrónico</label>
+                    <input
+                        pInputText
+                        id="email"
+                        [(ngModel)]="email"
+                        placeholder="ejemplo@correo.com"
+                        class="w-full"
+                    />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="password" class="font-semibold text-gray-700">Contraseña</label>
+                    <p-password
+                        id="password"
+                        [(ngModel)]="password"
+                        [feedback]="false"
+                        placeholder="********"
+                        styleClass="w-full"
+                        inputStyleClass="w-full"
+                        [toggleMask]="true"
+                    ></p-password>
+                </div>
+
+                <p-button
+                    label="Ingresar"
+                    [loading]="loading()"
+                    (onClick)="onLogin()"
+                    styleClass="w-full mt-2"
+                ></p-button>
+
+                <!-- Notas para pruebas rápidas -->
+                <div class="text-sm text-gray-500 mt-4 p-3 bg-blue-50 rounded border border-blue-100">
+                    <p class="font-bold mb-1">Cuentas de prueba:</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li>admin&#64;example.com / 123456</li>
+                        <li>maria&#64;example.com / 123456</li>
+                    </ul>
+                </div>
+            </div>
+        </p-card>
+    </div>
+</div>

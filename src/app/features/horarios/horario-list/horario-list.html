@@ -1,0 +1,56 @@
+<div class="w-full">
+    <p-toast></p-toast>
+    <p-confirmDialog></p-confirmDialog>
+
+    <p-card header="Gestión de Horarios" styleClass="shadow-md">
+        <ng-template pTemplate="header">
+            <div class="flex justify-between items-center p-4 pb-0">
+                <h2 class="text-xl font-bold m-0">Lista de Horarios</h2>
+                <div class="flex gap-2">
+                    <!-- Botón de Calendario -->
+                    <p-button label="Calendario" icon="pi pi-calendar" severity="secondary"></p-button>
+
+                    @if (canEdit) {
+                        <p-button label="Nuevo Horario" icon="pi pi-plus" (onClick)="crear()"></p-button>
+                    }
+                </div>
+            </div>
+        </ng-template>
+
+        <p-table [value]="schedules()" [loading]="loading()" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Día</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Usuario</th>
+                    <th>Asignatura</th>
+                    <th>Salón</th>
+                    @if (canEdit) { <th class="text-center">Acciones</th> }
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-schedule>
+                <tr>
+                    <td><p-tag [value]="schedule.dia | uppercase" [severity]="getDiaSeverity(schedule.dia)"></p-tag></td>
+                    <td>{{ schedule.horaInicio }}</td>
+                    <td>{{ schedule.horaFin }}</td>
+                    <td>{{ schedule.usuario?.nombre || 'ID:' + schedule.idUsuario }}</td>
+                    <td>{{ schedule.asignatura?.nombre || 'ID:' + schedule.idAsignatura }}</td>
+                    <td>{{ schedule.salon || '-' }}</td>
+
+                    @if (canEdit) {
+                        <td class="text-center">
+                            <div class="flex justify-left items-center gap-2">
+                                <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" (onClick)="editar(schedule.id)"></p-button>
+                                <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" (onClick)="eliminar(schedule)"></p-button>
+                            </div>
+                        </td>
+                    }
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr><td [attr.colspan]="canEdit ? 7 : 6" class="text-center p-4">No hay horarios registrados.</td></tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>

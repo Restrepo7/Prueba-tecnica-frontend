@@ -1,0 +1,65 @@
+<div class="w-full p-4">
+    <p-toast></p-toast>
+
+    <p-card header="Calendario Semanal" styleClass="shadow-md">
+        <ng-template pTemplate="header">
+            <div class="flex justify-between items-center p-4 pb-0">
+                <h2 class="text-xl font-bold m-0">Mi Horario</h2>
+                <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"></p-button>
+            </div>
+        </ng-template>
+
+        <div class="overflow-x-auto mt-4">
+            <table class="w-full border-collapse border border-gray-300">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border p-2 w-20 text-center">Hora</th>
+                        @for (dia of dias; track dia) {
+                            <th class="border p-2 capitalize text-center w-32">{{ dia }}</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (hora of horas; track hora) {
+                        <tr>
+                            <!-- Columna Hora -->
+                            <td class="border p-2 text-center font-bold text-gray-500 h-16 bg-gray-50 align-middle">
+                                {{ hora }}:00
+                            </td>
+
+                            <!-- Columnas Días -->
+                            @for (dia of dias; track dia) {
+
+                                <!-- CASO 1: Es el inicio de una clase -->
+                                @if (getClase(dia, hora); as clase) {
+                                    <td
+                                        class="border p-1 bg-blue-50 align-top"
+                                        [attr.rowspan]="getRowSpan(clase)"
+                                    >
+                                        <div
+                                            class="h-full w-full bg-blue-100 border-l-4 border-blue-500 p-2 rounded text-sm shadow-sm"
+                                            [pTooltip]="clase.salon"
+                                        >
+                                            <div class="font-bold text-blue-900">{{ clase.asignatura?.nombre }}</div>
+                                            <div class="text-blue-700 text-xs mt-1">{{ clase.salon }}</div>
+                                            <div class="text-gray-500 text-[10px] mt-1">
+                                                {{ clase.horaInicio | slice:0:5 }} - {{ clase.horaFin | slice:0:5 }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                }
+
+                                <!-- CASO 2: Celda vacía (solo si NO está ocupada por un rowspan de arriba) -->
+                                @else if (!esCeldaOcupada(dia, hora)) {
+                                    <td class="border p-1 h-16"></td>
+                                }
+
+                                <!-- CASO 3: Si está ocupada por una clase anterior, no renderizamos nada (td oculto) -->
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </p-card>
+</div>
